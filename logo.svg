@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    @keyframes smSunRise {
+      0%, 100% { transform: translateY(1.5px) scale(0.98); opacity: 0.94; }
+      50% { transform: translateY(-1.5px) scale(1.03); opacity: 1; }
+    }
+    @keyframes smWaveBar {
+      0%, 100% { transform: scaleY(0.78); opacity: 0.85; }
+      50% { transform: scaleY(1.18); opacity: 1; }
+    }
+    .sm-sun {
+      transform-origin: 32px 29px;
+      animation: smSunRise 4.2s ease-in-out infinite;
+    }
+    .sm-bar {
+      transform-origin: center 43px;
+      animation: smWaveBar 2.2s ease-in-out infinite;
+    }
+    .sm-bar-2 { animation-delay: 0.25s; }
+    .sm-bar-3 { animation-delay: 0.5s; }
+    .sm-bar-4 { animation-delay: 0.75s; }
+    @media (prefers-reduced-motion: reduce) {
+      .sm-sun, .sm-bar { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="smDawnSky" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="36%" stop-color="#0ea5e9" />
+      <stop offset="72%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fb7185" />
+    </linearGradient>
+    <linearGradient id="smSunriseOrb" x1="22" y1="14" x2="42" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="45%" stop-color="#fde047" />
+      <stop offset="80%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <linearGradient id="smWaveInk" x1="15" y1="30" x2="49" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#fef3c7" />
+      <stop offset="100%" stop-color="#e0f2fe" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#smDawnSky)" />
+  <circle cx="32" cy="27" r="14" fill="rgba(253, 224, 71, 0.22)" class="sm-sun" />
+  <path class="sm-sun" d="M21 29.5a11 11 0 0 1 22 0Z" fill="url(#smSunriseOrb)" />
+  <path d="M14 31.5c6-2.6 12-2.6 18 0s12 2.6 18 0" stroke="url(#smWaveInk)" stroke-width="2.6" stroke-linecap="round" />
+  <path class="sm-bar sm-bar-1" d="M20.5 40.5v5" stroke="url(#smWaveInk)" stroke-width="2.9" stroke-linecap="round" />
+  <path class="sm-bar sm-bar-2" d="M28.2 38v10" stroke="url(#smWaveInk)" stroke-width="2.9" stroke-linecap="round" />
+  <path class="sm-bar sm-bar-3" d="M35.8 39v8" stroke="url(#smWaveInk)" stroke-width="2.9" stroke-linecap="round" />
+  <path class="sm-bar sm-bar-4" d="M43.5 40.5v5" stroke="url(#smWaveInk)" stroke-width="2.9" stroke-linecap="round" />
+</svg>
