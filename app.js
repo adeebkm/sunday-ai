@@ -1,4 +1,4 @@
-// Sunday Meeting home page: the particle sculpture, the bar preview and the waitlist form.
+// Sunday AI home page: the particle sculpture, the bar preview and the waitlist form.
 (() => {
   "use strict";
   const API = "https://sunday-meeting-licence.sunday-meeting-licence.workers.dev/v1/waitlist";
@@ -118,7 +118,16 @@
     gl.uniform1f(U.uT, calm ? 12 : (now - t0) / 1000); gl.uniform1f(U.uP, stageNow); gl.uniform1f(U.uPx, dpr * (wide() ? 1 : 0.8)); gl.uniform1f(U.uAspect, aspect);
     gl.uniform1f(U.uScale, lerp(A[2], B[2], e)); gl.uniform2f(U.uOff, lerp(A[0], B[0], e) * Math.min(1.25, ax), lerp(A[1], B[1], e)); gl.uniform2f(U.uMouse, mouse[0], mouse[1]);
     gl.drawArrays(gl.POINTS, 0, N);
+    name(Math.round(stageNow));
     requestAnimationFrame(frame);
+  }
+
+  // The small caption that says what the sun has become, and why.
+  const NAMES = [["The sun", "light to see by"], ["Two voices", "it listens first"], ["The cue card", "words you can say"], ["The eclipse", "there, but out of sight"], ["The sun again", "back to you"]];
+  const legend = $("legend"); let named = 0, swapping = 0;
+  function name(i) {
+    if (i === named || !legend) return; named = i; legend.classList.add("swap"); clearTimeout(swapping);
+    swapping = setTimeout(() => { $("legendT").textContent = NAMES[named][0]; $("legendS").textContent = NAMES[named][1]; legend.classList.remove("swap"); }, calm ? 0 : 300);
   }
 
   // Which shape belongs to the part of the page in view.
@@ -143,7 +152,7 @@
       requestAnimationFrame(frame);
     } catch (e) { gl = null; }
   }
-  if (!gl) { document.body.classList.add("nogl"); canvas.style.display = "none"; }
+  if (!gl) { document.body.classList.add("nogl"); canvas.style.display = "none"; if (legend) legend.hidden = true; }
 
   // ───────────────────────── 2. The bar preview ─────────────────────────
   const SCENES = {

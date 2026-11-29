@@ -223,3 +223,18 @@ html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behav
   *, *::before, *::after { animation: none !important; transition: none !important; }
   h1 .l > span { transform: none; } .reveal { opacity: 1; transform: none; }
 }
+
+/* why Sunday */
+.why .copy p + p { margin-top: 16px; }
+.creed { list-style: none; padding: 0; margin: 34px 0 0; border-top: 1px solid var(--line); }
+.creed li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--dim); font-size: 15.5px; }
+.creed li span { font: italic 300 22px/1.1 var(--serif); color: var(--sun); grid-row: span 2; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.creed li b { display: block; color: var(--paper); font: 500 19px/1.3 var(--serif); letter-spacing: -0.01em; }
+.copy p.follow { font: 500 12px/1.4 var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); margin-top: 26px; }
+/* names the shape the sun has taken */
+.legend { position: fixed; right: var(--pad); bottom: 22px; z-index: 3; margin: 0; display: flex; align-items: baseline; gap: 10px; font: 500 11.5px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper); pointer-events: none; transition: opacity 0.4s; }
+.legend i { width: 7px; height: 7px; border-radius: 50%; background: var(--sun); align-self: center; box-shadow: 0 0 12px var(--sun); }
+.legend em { font-style: normal; color: var(--faint); }
+.legend.swap { opacity: 0; }
+.legend[hidden] { display: none; }
+@media (max-width: 900px) { .legend { left: var(--pad); right: auto; bottom: 14px; font-size: 10.5px; } }
