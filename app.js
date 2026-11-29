@@ -20,30 +20,47 @@
 
   function shapes() {
     const sun = new Float32Array(N * 3), wave = new Float32Array(N * 3), card = new Float32Array(N * 3), ring = new Float32Array(N * 3), seed = new Float32Array(N);
-    const golden = Math.PI * (3 - Math.sqrt(5));
+    const golden = Math.PI * (3 - Math.sqrt(5)), RAYS = 30;
+    const dirs = []; for (let k = 0; k < RAYS; k++) { const y = 1 - ((k + 0.5) / RAYS) * 2, r = Math.sqrt(1 - y * y), th = golden * k; dirs.push([Math.cos(th) * r, y, Math.sin(th) * r]); }
+    const seg = (x0, x1) => x0 + rnd() * (x1 - x0);
+    // the edge of a box: [cx, cy, half width, half height]
+    const edge = (cx, cy, hw, hh) => { const t = rnd() * 4, sd = Math.floor(t), f = (t - sd) * 2 - 1; return sd === 0 ? [cx + f * hw, cy + hh] : sd === 1 ? [cx + hw, cy + f * hh] : sd === 2 ? [cx + f * hw, cy - hh] : [cx - hw, cy + f * hh]; };
     for (let i = 0; i < N; i++) {
       const j = i * 3; seed[i] = rnd();
-      // sun: a shell of points, plus rays thrown outward
-      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = golden * i;
-      const ray = rnd() < 0.24, k = ray ? 1.08 + Math.pow(rnd(), 2.2) * 1.05 : 0.985 + rnd() * 0.03;
-      sun[j] = Math.cos(th) * r * k; sun[j + 1] = y * k; sun[j + 2] = Math.sin(th) * r * k;
-      // waves: two ribbons, one voice above the other
-      const lane = i % 2 ? 1 : -1, x = (rnd() * 2 - 1) * 2.5;
-      wave[j] = x; wave[j + 1] = lane * 0.62 + gauss() * 0.05; wave[j + 2] = gauss() * 0.22;
-      // card: a rounded sheet with lines of "text" on it
-      const w = 1.55, h = 0.95, q = rnd();
-      let cx, cy;
-      if (q < 0.3) {   // border
-        const t = rnd() * 4, s = Math.floor(t), f = (t - s) * 2 - 1;
-        cx = s === 0 ? f * w : s === 1 ? w : s === 2 ? f * w : -w; cy = s === 0 ? h : s === 1 ? f * h : s === 2 ? -h : f * h;
-      } else if (q < 0.86) {   // lines of text, the last one shorter
-        const row = Math.floor(rnd() * 5), len = row === 4 ? 0.45 : row === 0 ? 0.6 : 0.9 - (row % 2) * 0.12;
-        cx = -w * 0.82 + rnd() * w * 1.64 * len; cy = h * 0.56 - row * h * 0.28 + gauss() * 0.018;
-      } else { cx = (rnd() * 2 - 1) * w; cy = (rnd() * 2 - 1) * h; }
-      card[j] = cx; card[j + 1] = cy; card[j + 2] = gauss() * 0.015;
-      // ring: a thin bright edge with a faint corona
-      const a = rnd() * Math.PI * 2, halo = rnd() < 0.3, rr = halo ? 1.22 + Math.pow(rnd(), 1.8) * 0.9 : 1.2 + gauss() * 0.02;
-      ring[j] = Math.cos(a) * rr; ring[j + 1] = Math.sin(a) * rr; ring[j + 2] = gauss() * (halo ? 0.12 : 0.02);
+
+      // 0. The sun: a bright shell, a hot core, and distinct rays.
+      { const q = rnd();
+        if (q < 0.6) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = golden * i, k = 0.985 + rnd() * 0.03; sun[j] = Math.cos(th) * r * k; sun[j + 1] = y * k; sun[j + 2] = Math.sin(th) * r * k; }
+        else if (q < 0.7) { const a = rnd() * 6.283, b = Math.acos(rnd() * 2 - 1), r = Math.pow(rnd(), 0.6) * 0.6; sun[j] = Math.sin(b) * Math.cos(a) * r; sun[j + 1] = Math.cos(b) * r; sun[j + 2] = Math.sin(b) * Math.sin(a) * r; }
+        else { const d = dirs[Math.floor(rnd() * RAYS)], u = Math.pow(rnd(), 1.5), len = 1.1 + u * 0.95, thin = (1 - u) * 0.05; sun[j] = d[0] * len + gauss() * thin; sun[j + 1] = d[1] * len + gauss() * thin; sun[j + 2] = d[2] * len + gauss() * thin; } }
+
+      // 1. Two voices: each is a row of sound bars on the left that becomes lines of text on the right.
+      //    z carries the position along a bar (-1..1); z = 5 marks a point that is already text.
+      { const lane = i % 2 ? 1 : -1, q = rnd(), base = lane * 0.62;
+        if (q < 0.6) { const b = Math.floor(rnd() * 34); wave[j] = -2.5 + b * 0.085 + (rnd() - 0.5) * 0.03; wave[j + 1] = base; wave[j + 2] = rnd() * 2 - 1; }
+        else if (q < 0.67) { wave[j] = Math.round(seg(0.5, 1.0) / 0.1) * 0.1; wave[j + 1] = base + gauss() * 0.008; wave[j + 2] = 5; }   // the dotted link between sound and text
+        else { const row = rnd() < 0.6 ? 0 : 1; let x; do { x = seg(1.15, row ? 2.05 : 2.5); } while (((x * 2.6 + row * 0.4) % 1) < 0.16); wave[j] = x; wave[j + 1] = base + (row ? -0.12 : 0.1) + gauss() * 0.012; wave[j + 2] = 5; } }
+
+      // 2. The bar: its frame, a header row, the line that was heard, the answer box with text, and the two keys.
+      { const q = rnd(); let p;
+        if (q < 0.18) p = edge(0, 0, 1.6, 1.0);
+        else if (q < 0.215) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 0.055; p = [-1.38 + Math.cos(a) * r, 0.78 + Math.sin(a) * r]; }   // the listening dot
+        else if (q < 0.29) { const k = Math.floor(rnd() * 4), r0 = [[-1.2, -0.82], [-0.68, -0.34], [-0.2, 0.14], [1.02, 1.38]][k]; p = [seg(r0[0], r0[1]), 0.78 + gauss() * 0.012]; }
+        else if (q < 0.37) p = [seg(-1.38, 0.95), 0.5 + gauss() * 0.012];   // what they said
+        else if (q < 0.55) p = edge(0, -0.24, 1.38, 0.54);   // the "what to say" box
+        else if (q < 0.585) p = [seg(-1.24, -0.74), 0.15 + gauss() * 0.01];
+        else if (q < 0.87) { const row = Math.floor(rnd() * 3), len = [1, 0.9, 0.5][row]; p = [-1.24 + rnd() * 2.48 * len, -0.08 - row * 0.24 + gauss() * 0.016]; }
+        else { const side = rnd() < 0.5 ? -1 : 1, cx = side * 0.52; p = rnd() < 0.72 ? edge(cx, -1.44, 0.42, 0.2) : [cx + seg(-0.22, 0.22), -1.44 + gauss() * 0.012]; }   // Control and Return
+        card[j] = p[0]; card[j + 1] = p[1] + 0.2; card[j + 2] = gauss() * 0.012; }
+
+      // 3. Hidden: an eye with a line through it.
+      { const q = rnd(); let p, z = gauss() * 0.02;
+        if (q < 0.34) { const x = (rnd() * 2 - 1) * 1.62, lid = 0.8 * Math.pow(1 - (x / 1.62) * (x / 1.62), 0.85); p = [x, (rnd() < 0.5 ? 1 : -1) * lid + gauss() * 0.012]; }
+        else if (q < 0.5) { const a = rnd() * 6.283, r = 0.47 + gauss() * 0.012; p = [Math.cos(a) * r, Math.sin(a) * r]; }
+        else if (q < 0.58) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 0.17; p = [Math.cos(a) * r, Math.sin(a) * r]; }
+        else if (q < 0.9) { const t = rnd() * 2 - 1; p = [t * 1.42 + gauss() * 0.014, t * 1.1 + gauss() * 0.014]; z = 0.08; }   // the line through it
+        else { const a = rnd() * 6.283, r = 1.9 + Math.pow(rnd(), 1.6) * 0.8; p = [Math.cos(a) * r, Math.sin(a) * r * 0.62]; z = gauss() * 0.12; }
+        ring[j] = p[0]; ring[j + 1] = p[1]; ring[j + 2] = z; }
     }
     return { sun, wave, card, ring, seed };
   }
@@ -54,9 +71,9 @@
   varying float vA; varying vec3 vC;
   mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
   vec3 sunP(){ vec3 p=aSun; float r=length(p); p*=1.0+0.045*sin(uT*1.1+aSeed*30.0+p.y*5.0)*step(1.05,r)+0.02*sin(uT*0.9+p.x*6.0+p.z*5.0); p.xz=rot(uT*0.12)*p.xz; p.xy=rot(0.25)*p.xy; return p; }
-  vec3 waveP(){ vec3 p=aWave; float lane=sign(p.y); float env=0.35+0.65*abs(sin(p.x*0.9+uT*0.5+lane)); p.y+=sin(p.x*3.4-uT*2.2*lane+lane*1.3)*0.2*env+sin(p.x*9.0+uT*3.1)*0.035*env; p.z+=cos(p.x*2.2+uT)*0.12; p.xz=rot(-0.35)*p.xz; return p; }
-  vec3 cardP(){ vec3 p=aCard; p.z+=sin(uT*0.8+p.x*1.5)*0.04; p.xz=rot(0.5+sin(uT*0.4)*0.08)*p.xz; p.yz=rot(-0.22)*p.yz; p.y+=sin(uT*0.7)*0.05; return p; }
-  vec3 ringP(){ vec3 p=aRing; p.xy=rot(uT*0.07)*p.xy; float r=length(p.xy); p.xy*=1.0+0.03*sin(uT*1.3+aSeed*20.0)*step(1.25,r); p.yz=rot(0.35)*p.yz; return p; }
+  vec3 waveP(){ vec3 p=aWave; float lane=sign(p.y); if(p.z>2.0){ p.z=0.0; } else { float t=p.z; float h=0.05+0.4*abs(sin(p.x*2.6+uT*2.4*lane+lane)*cos(p.x*1.1-uT*1.3)); p.y=lane*0.62+t*h; p.z=0.0; } p.xz=rot(-0.3)*p.xz; return p; }
+  vec3 cardP(){ vec3 p=aCard; p.z+=sin(uT*0.8+p.x*1.5)*0.03; p.xz=rot(0.42+sin(uT*0.4)*0.07)*p.xz; p.yz=rot(-0.18)*p.yz; p.y+=sin(uT*0.7)*0.04; return p; }
+  vec3 ringP(){ vec3 p=aRing; p.y*=1.0+0.03*sin(uT*1.2); p.xz=rot(-0.32+sin(uT*0.4)*0.08)*p.xz; p.yz=rot(0.12)*p.yz; return p; }
   vec3 pick(float i){ if(i<0.5) return sunP(); if(i<1.5) return waveP(); if(i<2.5) return cardP(); if(i<3.5) return ringP(); return sunP()*0.82; }
   void main(){
     float f=clamp(uP,0.0,4.0), i=floor(f), t=fract(f); t=t*t*(3.0-2.0*t);
@@ -75,6 +92,8 @@
     vec3 ember=vec3(1.0,0.36,0.17), amber=vec3(1.0,0.66,0.26), cream=vec3(1.0,0.91,0.74);
     vC=mix(mix(ember,amber,heat),cream,pow(aSeed,5.0));
     float cool=smoothstep(2.4,3.0,f)*(1.0-smoothstep(3.3,3.9,f));
+    float voices=1.0-clamp(abs(f-1.0),0.0,1.0);
+    vC=mix(vC,vec3(1.0,0.95,0.86),voices*step(aWave.y,0.0)*0.85);
     vC=mix(vC,vec3(0.98,0.92,0.82),cool*0.55);
     vA=(0.42+0.55*aSeed)*(1.0-burst*0.35)*smoothstep(-7.5,-2.2,z);
   }`;
@@ -102,8 +121,8 @@
   // Where the sculpture sits for each shape: [x, y, scale]. On a phone it stays centred, above the text.
   const wide = () => innerWidth >= 900;
   const place = (s) => wide()
-    ? [[0.95, 0.12, 1.0], [0.95, 0.0, 0.62], [-0.95, 0.0, 0.7], [0.95, 0.0, 0.78], [0.0, -0.05, 1.25]][s]
-    : [[0.0, 0.72, 0.62], [0.0, 0.62, 0.4], [0.0, 0.62, 0.46], [0.0, 0.62, 0.5], [0.0, 0.0, 0.8]][s];
+    ? [[1.08, 0.1, 0.9], [1.12, 0.0, 0.5], [-0.95, 0.0, 0.7], [1.08, 0.0, 0.66], [0.0, -0.05, 1.25]][s]
+    : [[0.0, 0.84, 0.4], [0.0, 0.66, 0.3], [0.0, 0.72, 0.38], [0.0, 0.68, 0.42], [0.0, 0.0, 0.8]][s];
   const lerp = (a, b, t) => a + (b - a) * t;
 
   function frame(now) {
@@ -123,7 +142,7 @@
   }
 
   // The small caption that says what the sun has become, and why.
-  const NAMES = [["The sun", "light to see by"], ["Two voices", "it listens first"], ["The cue card", "words you can say"], ["The eclipse", "there, but out of sight"], ["The sun again", "back to you"]];
+  const NAMES = [["Sunday", "light to see by"], ["Two voices", "sound becoming text"], ["The bar", "one key, then the words"], ["Hidden", "on your screen, not theirs"], ["Sunday", "back to you"]];
   const legend = $("legend"); let named = 0, swapping = 0;
   function name(i) {
     if (i === named || !legend) return; named = i; legend.classList.add("swap"); clearTimeout(swapping);
