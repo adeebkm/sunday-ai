@@ -209,15 +209,18 @@ const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     MAIN.forEach(([s, off]) => { const el = document.querySelector(s); if (el) mains.push(topOf(el, off)); });
     mains.push(max);
     mains.sort((a, b) => a - b);
-    const cands = Array.from(document.querySelectorAll(EXTRA)).map((el) => topOf(el, NAV + 16)).sort((a, b) => a - b);
+    const cands = Array.from(document.querySelectorAll(window.innerWidth <= 720 ? EXTRA + ", .bubble-say" : EXTRA)).map((el) => topOf(el, NAV + 16)).sort((a, b) => a - b);
     const out = [];
     mains.forEach((b, i) => {
       let cur = i ? mains[i - 1] : 0;
       if (!i && b > 0) out.push(0);
+      // on a phone an extra stop is never a short hop from its neighbours: when what is left is only a little more than one
+      // screen, it is split in half instead of leaving a sliver for the last step
+      const phone = window.innerWidth <= 720, gap = phone ? Math.max(80, Math.round(vh * 0.3)) : 80;
       while (b - cur > (cur === (i ? mains[i - 1] : 0) ? vh - 24 : step)) {
-        const fit = cands.filter((c) => c > cur + 80 && c <= cur + step && c < b - 80);
-        const next = fit.length ? fit[fit.length - 1] : cur + step;
-        if (b - next < 80) break;
+        const fit = cands.filter((c) => (phone ? c >= cur + gap : c > cur + 80) && c <= cur + step && (phone ? b - c >= gap : c < b - 80));
+        const next = fit.length ? fit[fit.length - 1] : phone && b - cur <= step + gap ? Math.round(cur + (b - cur) / 2) : cur + step;
+        if (!phone && b - next < 80) break;
         out.push(next); cur = next;
       }
       out.push(b);
@@ -340,3 +343,14 @@ const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   box.classList.add("feat");
   pick(1);
 })();
+
+// On a phone the pickers are one row you swipe sideways: a picked chip slides fully into its row.
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest && e.target.closest(".lines-tabs .tab, .feat-list .feat-tab");
+  const row = chip && chip.parentElement;
+  if (!row || row.scrollWidth <= row.clientWidth + 1) return;
+  const left = chip.offsetLeft - row.offsetLeft - 18, over = chip.offsetLeft - row.offsetLeft + chip.offsetWidth + 52 - row.clientWidth;
+  const to = row.scrollLeft > left ? left : row.scrollLeft < over ? over : row.scrollLeft;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  row.scrollTo({ left: Math.max(0, to), behavior: still ? "auto" : "smooth" });
+});
