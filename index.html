@@ -3,948 +3,300 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://sunday-meeting-licence.sunday-meeting-licence.workers.dev; form-action 'self'; base-uri 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Sunwit: know what to say, the moment they ask</title>
   <meta name="description" content="You know the answer. Sunwit helps you say it. Press Say on a live call and get one short line to say back. Mac and Windows. Join the waitlist." />
   <meta name="theme-color" content="#1A1830" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261227a" />
+  <link rel="stylesheet" href="styles.css?v=20261227r" />
 </head>
 <body>
-  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <defs>
-      <symbol id="key-ctrl" viewBox="0 0 16 16">
-        <path d="M3.5 10.25L8 5.25l4.5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      <clipPath id="sw-horizon"><rect x="-40" y="0" width="560" height="286"/><rect x="-40" y="299" width="560" height="17"/><rect x="-40" y="332" width="560" height="17"/><rect x="-40" y="368" width="560" height="160"/></clipPath>
+      <symbol id="sw-logo" viewBox="-31 -2 511 511">
+        <g stroke="#FFA62B" stroke-width="26" stroke-linecap="round" fill="none"><line x1="38" y1="262" x2="2" y2="262"/><line x1="74.3" y1="174.3" x2="48.9" y2="148.9"/><line x1="162" y1="138" x2="162" y2="102"/><line x1="249.7" y1="174.3" x2="275.1" y2="148.9"/></g>
+        <g fill="#FFA62B"><circle cx="162" cy="262" r="96"/><path d="M258 262 C258 336 212 390 130 418 C164 386 176 364 170 354 Z"/></g>
+        <g fill="#C2410C" clip-path="url(#sw-horizon)"><circle cx="364" cy="262" r="96"/><path d="M460 262 C460 336 414 390 332 418 C366 386 378 364 372 354 Z"/></g>
       </symbol>
-      <symbol id="key-shift" viewBox="0 0 16 16">
-        <path d="M8 2.5L2.75 8H6v5.25h4V8h3.25L8 2.5Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" />
+      <symbol id="sw-small" viewBox="46 75 434 434">
+        <g fill="#FFA62B"><circle cx="162" cy="262" r="96"/><path d="M258 262 C258 336 212 390 130 418 C164 386 176 364 170 354 Z"/></g>
+        <g fill="#C2410C"><circle cx="364" cy="262" r="96"/><path d="M460 262 C460 336 414 390 332 418 C366 386 378 364 372 354 Z"/></g>
       </symbol>
-      <symbol id="key-return" viewBox="0 0 16 16">
-        <path d="M12.5 4v4.5a2 2 0 0 1-2 2H4m0 0l2.75-2.75M4 10.5l2.75 2.75" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="key-cmd" viewBox="0 0 16 16">
-        <path d="M6 6V4.25A1.75 1.75 0 1 0 4.25 6H6zm4 0V4.25A1.75 1.75 0 1 1 11.75 6H10zm-4 4v1.75A1.75 1.75 0 1 1 4.25 10H6zm4 0v1.75A1.75 1.75 0 1 0 11.75 10H10zM6 6h4v4H6V6z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="key-backslash" viewBox="0 0 16 16">
-        <path d="M5.5 3l5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-      </symbol>
-      <symbol id="os-apple" viewBox="0 0 16 16">
-        <path d="M11.6 8.4c0-1.7 1.4-2.5 1.5-2.6-.8-1.2-2.1-1.4-2.5-1.4-1.1-.1-2.1.6-2.6.6-.6 0-1.4-.6-2.3-.6-1.2 0-2.3.7-2.9 1.7-1.2 2.1-.3 5.2.9 6.9.6.8 1.3 1.8 2.2 1.7.9 0 1.2-.6 2.3-.6 1.1 0 1.4.6 2.3.6 1 0 1.6-.9 2.2-1.7.7-1 1-2 1-2-.1 0-2.1-.8-2.1-2.6ZM9.9 3.3c.5-.6.8-1.4.7-2.3-.7 0-1.6.5-2.1 1.1-.4.5-.8 1.4-.7 2.2.8.1 1.6-.4 2.1-1Z" fill="currentColor" />
-      </symbol>
-      <symbol id="os-windows" viewBox="0 0 16 16">
-        <path d="M2 3.2L7.3 2.4v5.2H2V3.2zm6.2-.9L14 1.5v6.1H8.2V2.3zM2 8.4h5.3v5.2L2 12.8V8.4zm6.2 0H14v6.1l-5.8-.8V8.4z" fill="currentColor" />
-      </symbol>
+      <symbol id="ic-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="os-apple" viewBox="0 0 16 16"><path d="M11.6 8.4c0-1.7 1.4-2.5 1.5-2.6-.8-1.2-2.1-1.4-2.5-1.4-1.1-.1-2.1.6-2.6.6-.6 0-1.4-.6-2.3-.6-1.2 0-2.3.7-2.9 1.7-1.2 2.1-.3 5.2.9 6.9.6.8 1.3 1.8 2.2 1.7.9 0 1.2-.6 2.3-.6 1.1 0 1.4.6 2.3.6 1 0 1.6-.9 2.2-1.7.7-1 1-2 1-2-.1 0-2.1-.8-2.1-2.6ZM9.9 3.3c.5-.6.8-1.4.7-2.3-.7 0-1.6.5-2.1 1.1-.4.5-.8 1.4-.7 2.2.8.1 1.6-.4 2.1-1Z" fill="currentColor"/></symbol>
+      <symbol id="os-windows" viewBox="0 0 16 16"><path d="M2 3.2L7.3 2.4v5.2H2V3.2zm6.2-.9L14 1.5v6.1H8.2V2.3zM2 8.4h5.3v5.2L2 12.8V8.4zm6.2 0H14v6.1l-5.8-.8V8.4z" fill="currentColor"/></symbol>
     </defs>
   </svg>
-  <div class="page-night-atmosphere" aria-hidden="true"></div>
-  <div class="theme-shockwave" id="themeShockwave" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" id="siteHeader">
-    <div class="nav-shell">
-      <div class="nav-row">
-        <a class="brand" href="#top" aria-label="Sunwit home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg class="brand-logo-svg" width="34" height="34" viewBox="-31 -2 511 511" aria-hidden="true"><defs><clipPath id="sw-horizon-nav"><rect x="-40" y="0" width="560" height="286"/><rect x="-40" y="299" width="560" height="17"/><rect x="-40" y="332" width="560" height="17"/><rect x="-40" y="368" width="560" height="160"/></clipPath></defs><g fill="none" stroke="#FFA62B" stroke-width="26" stroke-linecap="round"><path d="M38.0 262.0 L2.0 262.0"/><path d="M74.3 174.3 L48.9 148.9"/><path d="M162.0 138.0 L162.0 102.0"/><path d="M249.7 174.3 L275.1 148.9"/></g><g fill="#FFA62B"><path d="M258 262 C258 336 212 390 130 418 C164 386 176 364 170 354 Z"/><circle cx="162" cy="262" r="96"/></g><g class="mark-ember" fill="#C2410C" clip-path="url(#sw-horizon-nav)"><path d="M460 262 C460 336 414 390 332 418 C366 386 378 364 372 354 Z"/><circle cx="364" cy="262" r="96"/></g></svg>
-          </span>
-          <span class="brand-text"><span class="wm"><span class="sr-only">sunwit</span><span aria-hidden="true">sunw<span class="wm-i">ı</span>t</span></span></span>
-        </a>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to the page</a>
 
-        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-          <a class="nav-item" href="#how-it-works" data-section="how-it-works">How it works</a>
-          <a class="nav-item" href="#modes" data-section="modes">Modes</a>
-          <a class="nav-item" href="#features" data-section="features">Features</a>
-          <a class="nav-item" href="#privacy" data-section="privacy">Privacy</a>
-          <a class="nav-item" href="#faq" data-section="faq">FAQ</a>
-        </nav>
-
-        <div class="nav-controls">
-          <button
-            type="button"
-            class="icon-btn"
-            id="themeToggle"
-            aria-label="Switch light or dark theme"
-            title="Switch light or dark theme"
-          >
-            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-
-          <a class="nav-cta" href="#waitlist">
-            <span>Join the waitlist</span>
-            <span aria-hidden="true">→</span>
-          </a>
-
-          <button
-            type="button"
-            class="icon-btn mobile-menu-btn"
-            id="mobileMenuBtn"
-            aria-expanded="false"
-            aria-controls="mobileMenu"
-            aria-label="Toggle navigation menu"
-          >
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="mobile-menu" id="mobileMenu" hidden>
-      <a class="mobile-nav-item" href="#how-it-works">How it works</a>
-      <a class="mobile-nav-item" href="#modes">Modes</a>
-      <a class="mobile-nav-item" href="#features">Features</a>
-      <a class="mobile-nav-item" href="#privacy">Privacy</a>
-      <a class="mobile-nav-item" href="#faq">FAQ</a>
-      <a class="mobile-nav-item" href="https://adeebkm.github.io/sunday-meeting-download/">I have a code</a>
-      <a class="btn btn-primary btn-block" href="#waitlist">Save my spot</a>
+  <header class="nav" id="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top" aria-label="Sunwit home">
+        <svg width="48" height="48" aria-hidden="true"><use href="#sw-logo"/></svg>
+        <span>sunwit</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#lines">Real lines</a>
+        <a href="#bar">In the bar</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-sun" href="#waitlist">Save my spot</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-backdrop" aria-hidden="true">
-        <div class="hero-night-sky"></div>
-        <div class="orb orb-sky"></div>
-        <div class="orb orb-sun"></div>
-        <div class="orb orb-rose"></div>
-        <div class="orb orb-horizon"></div>
-        <div class="hero-grid-pattern"></div>
-        <svg
-          class="hero-coastal-scene"
-          viewBox="0 0 1440 720"
-          preserveAspectRatio="xMidYMax slice"
-          fill="none"
-          aria-hidden="true"
-        >
-          <defs>
-            <radialGradient id="coastalSunHalo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fff8ec" stop-opacity="0.55" />
-              <stop offset="45%" stop-color="#ffa62b" stop-opacity="0.28" />
-              <stop offset="78%" stop-color="#ff8a3d" stop-opacity="0.1" />
-              <stop offset="100%" stop-color="#e07a1f" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="coastalSunDisc" x1="1040" y1="340" x2="1040" y2="465" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fff8ec" stop-opacity="0.92" />
-              <stop offset="45%" stop-color="#ffa62b" stop-opacity="0.86" />
-              <stop offset="82%" stop-color="#ff8a3d" stop-opacity="0.78" />
-              <stop offset="100%" stop-color="#e07a1f" stop-opacity="0.65" />
-            </linearGradient>
-            <linearGradient id="coastalRayGrad" x1="1040" y1="410" x2="540" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fff0d8" stop-opacity="0.2" />
-              <stop offset="60%" stop-color="#ffa62b" stop-opacity="0.06" />
-              <stop offset="100%" stop-color="#fff8ec" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="coastalWaveOne" x1="0" y1="440" x2="1440" y2="540" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#8fd0ff" stop-opacity="0.22" />
-              <stop offset="48%" stop-color="#e07a1f" stop-opacity="0.16" />
-              <stop offset="82%" stop-color="#ffa62b" stop-opacity="0.24" />
-              <stop offset="100%" stop-color="#ff8a3d" stop-opacity="0.18" />
-            </linearGradient>
-            <linearGradient id="coastalWaveTwo" x1="0" y1="490" x2="1440" y2="620" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#45416a" stop-opacity="0.26" />
-              <stop offset="42%" stop-color="#8fd0ff" stop-opacity="0.18" />
-              <stop offset="74%" stop-color="#ff8a3d" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="#c2410c" stop-opacity="0.16" />
-            </linearGradient>
-            <linearGradient id="coastalWaveThree" x1="0" y1="540" x2="1440" y2="700" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2f2c4c" stop-opacity="0.24" />
-              <stop offset="50%" stop-color="#45416a" stop-opacity="0.2" />
-              <stop offset="85%" stop-color="#ffa62b" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="#f3c27c" stop-opacity="0.16" />
-            </linearGradient>
-            <linearGradient id="coastalCrestLine" x1="120" y1="480" x2="1360" y2="520" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fff8ec" stop-opacity="0.06" />
-              <stop offset="50%" stop-color="#fff0d8" stop-opacity="0.45" />
-              <stop offset="100%" stop-color="#fff8ec" stop-opacity="0.12" />
-            </linearGradient>
-          </defs>
-
-          <!-- Morning sunbeams & halo -->
-          <polygon points="1040,415 440,0 640,0" fill="url(#coastalRayGrad)" />
-          <polygon points="1040,415 760,0 920,0" fill="url(#coastalRayGrad)" />
-          <polygon points="1040,415 1120,0 1340,0" fill="url(#coastalRayGrad)" />
-          <circle class="coastal-sun-halo" cx="1040" cy="410" r="190" fill="url(#coastalSunHalo)" />
-          <circle class="coastal-sun-disc" cx="1040" cy="412" r="62" fill="url(#coastalSunDisc)" />
-
-          <!-- Soft morning clouds -->
-          <g class="coastal-clouds">
-            <path d="M160 198c24-18 64-18 88-2 18-10 46-6 58 10 18 2 32 14 32 28H132c-2-18 10-32 28-36Z" fill="rgba(255, 248, 236,0.14)" />
-            <path d="M1110 156c20-14 52-14 72 0 14-8 36-4 46 8 14 2 24 12 24 22h-164c0-14 10-26 22-30Z" fill="rgba(255, 248, 236,0.13)" />
-          </g>
-
-          <!-- Distant coastal gulls -->
-          <g stroke="rgba(255, 248, 236,0.44)" stroke-width="1.8" stroke-linecap="round">
-            <path d="M775 268c6-7 13-7 18-1 5-6 12-6 18 1" />
-            <path d="M832 292c4-5 9-5 13 0 4-5 9-5 13 0" />
-          </g>
-
-          <!-- Distant coastal headlands -->
-          <path d="M0 442c110-22 225-44 360-32 110 10 195 34 315 36H0v-4Z" fill="rgba(26, 24, 48, 0.14)" />
-          <path d="M1140 446c95-14 185-44 300-34v34h-300Z" fill="rgba(26, 24, 48, 0.13)" />
-
-          <!-- Sunlit water reflection -->
-          <g class="coastal-shimmer" fill="rgba(255, 240, 216, 0.34)">
-            <rect x="975" y="454" width="130" height="4" rx="2" />
-            <rect x="995" y="468" width="90" height="3.5" rx="1.75" opacity="0.8" />
-            <rect x="1012" y="482" width="56" height="3" rx="1.5" opacity="0.6" />
-          </g>
-
-          <!-- Layered coastal morning swells -->
-          <path
-            class="coastal-wave wave-back"
-            d="M-60 448c190-18 360 12 560 4s380-28 570-12 280 20 390 4v276H-60V448Z"
-            fill="url(#coastalWaveOne)"
-          />
-          <path
-            class="coastal-wave wave-mid"
-            d="M-60 492c210 22 410-18 630-4s400 28 600 8 230-22 330-6v230H-60V492Z"
-            fill="url(#coastalWaveTwo)"
-          />
-          <path
-            class="coastal-wave wave-mid"
-            d="M-60 492c210 22 410-18 630-4s400 28 600 8 230-22 330-6"
-            stroke="url(#coastalCrestLine)"
-            stroke-width="2"
-          />
-          <path
-            class="coastal-wave wave-front"
-            d="M-60 546c240-26 440 16 680 10s420-34 640-10 180 22 240 12v162H-60V546Z"
-            fill="url(#coastalWaveThree)"
-          />
-        </svg>
-        <div class="hero-bottom-fade"></div>
-      </div>
-      <div class="container hero-video-wrap">
-        <div class="hero-intro">
-          <h1 class="hero-title">You know the answer. <span class="warm">Sunwit helps you say it.</span></h1>
-          <p class="hero-sub">Press Say on a live call and get one short line to say back, even when they push back.</p>
-          <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#waitlist">Save my spot</a>
-            <a class="btn btn-ghost" href="https://adeebkm.github.io/sunday-meeting-download/">I have a code</a>
-          </div>
-          <p class="hero-note">Free trial when we open. No card needed.</p>
+    <!-- Before dawn: the question, and the bar answering it -->
+    <section class="dawn" id="top">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="sunrise" aria-hidden="true"></div>
+      <div class="wrap dawn-grid">
+        <div class="ask">
+          <p class="label label-them">They ask</p>
+          <p class="question" id="heroQ">Why did the launch slip by a month?</p>
+          <p class="pause" id="heroPause"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>You have about three seconds.</span></p>
         </div>
-        <div class="promo-player" id="heroPromoPlayer">
-          <div class="promo-stage" id="promoStage" aria-label="A 24-second look at Sunwit on a call">
 
-            <!-- Scene 1: The Tough Question -->
-            <section class="promo-scene is-active" data-promo-scene="0">
-              <p class="promo-title">They ask <span class="warm">the hard question.</span></p>
-              <div class="promo-call-card">
-                <div class="promo-call-top">
-                  <span class="promo-call-live">Live call: interviewer</span>
-                  <span class="promo-call-right">
-                    <span class="promo-wave" id="promoS1Wave"></span>
-                    <span id="promoS1Timer">00:14</span>
-                  </span>
-                </div>
-                <p class="promo-call-quote" id="promoS1Quote"></p>
-              </div>
-            </section>
-
-            <!-- Scene 2: Both Sides Heard Locally -->
-            <section class="promo-scene" data-promo-scene="1">
-              <p class="promo-title">It hears <span class="warm">you and them.</span> No audio is kept.</p>
-              <div class="promo-window">
-                <div class="promo-win-bar">
-                  <div class="promo-win-chips">
-                    <span class="promo-win-chip"><span class="dot"></span>You · mic</span>
-                    <span class="promo-win-chip is-sky"><span class="dot"></span>Them · call audio</span>
-                  </div>
-                  <span class="promo-win-pill">Text made on your computer</span>
-                </div>
-                <div class="promo-dual-waves">
-                  <div class="promo-wave-box"><span>You</span><span class="promo-wave is-you" id="promoS2WaveYou"></span></div>
-                  <div class="promo-wave-box"><span>Them</span><span class="promo-wave" id="promoS2WaveThem"></span></div>
-                </div>
-                <div class="promo-transcript">
-                  <div class="promo-tline" id="promoS2Line1"><strong>Them:</strong> “Why did you pick this design over the simpler one?”</div>
-                  <div class="promo-tline" id="promoS2Line2"><strong>You:</strong> “Good question. The simple one broke when…”</div>
-                </div>
-              </div>
-              <div class="promo-keybar" id="promoS2KeyBar">
-                <span>Open anywhere:</span>
-                <span class="promo-keycap"><svg width="13" height="13" aria-hidden="true"><use href="#key-cmd"></use></svg></span>
-                <span class="promo-keycap"><svg width="13" height="13" aria-hidden="true"><use href="#key-backslash"></use></svg></span>
-              </div>
-            </section>
-
-            <!-- Scene 3: What To Say -->
-            <section class="promo-scene" data-promo-scene="2">
-              <p class="promo-title">Press Say. <span class="warm">Get a line to say back.</span></p>
-              <div class="promo-window">
-                <div class="promo-win-bar">
-                  <div class="promo-win-chips">
-                    <span class="promo-win-chip"><span class="dot"></span>Job interview, with your CV</span>
-                  </div>
-                  <span class="promo-win-pill">What to say</span>
-                </div>
-                <div class="promo-cue-panel">
-                  <div class="promo-cue-head">
-                    <span>What to say</span>
-                    <span>Control + Return</span>
-                  </div>
-                  <p class="promo-cue-stream" id="promoS3CueStream"></p>
-                </div>
-              </div>
-              <div class="promo-keybar" id="promoS3KeyBar">
-                <span>Press Say:</span>
-                <span class="promo-keycap"><svg width="13" height="13" aria-hidden="true"><use href="#key-ctrl"></use></svg></span>
-                <span class="promo-keycap"><svg width="13" height="13" aria-hidden="true"><use href="#key-return"></use></svg></span>
-              </div>
-            </section>
-
-            <!-- Scene 4: Screenshot -->
-            <section class="promo-scene" data-promo-scene="3">
-              <p class="promo-title">It reads your <span class="warm">slides and code</span> when you ask.</p>
-              <div class="promo-window is-private">
-                <div class="promo-shutter" id="promoS4Shutter"></div>
-                <div class="promo-win-bar">
-                  <div class="promo-win-chips">
-                    <span class="promo-win-chip is-sky"><span class="dot"></span>Screenshot: Slide_04.png</span>
-                  </div>
-                  <span class="promo-win-pill">Private mode on</span>
-                </div>
-                <div class="promo-cue-panel">
-                  <div class="promo-cue-head">
-                    <span>What to say, from your screen</span>
-                    <span>Control + Shift + Return</span>
-                  </div>
-                  <p class="promo-cue-stream" id="promoS4CueStream"></p>
-                </div>
-              </div>
-              <div class="promo-keybar" id="promoS4KeyBar">
-                <span>Press Screenshot:</span>
-                <span class="promo-keycap"><svg width="13" height="13" aria-hidden="true"><use href="#key-ctrl"></use></svg></span>
-                <span class="promo-keycap"><svg width="13" height="13" aria-hidden="true"><use href="#key-shift"></use></svg></span>
-                <span class="promo-keycap"><svg width="13" height="13" aria-hidden="true"><use href="#key-return"></use></svg></span>
-              </div>
-            </section>
-
-            <!-- Scene 5: End Slate -->
-            <section class="promo-scene" data-promo-scene="4">
-              <div class="promo-end-slate">
-                <div class="promo-end-logo-row">
-                  <img src="logo.svg" alt="Sunwit logo" width="96" height="96" />
-                  <span class="promo-end-wordmark"><span class="wm"><span class="sr-only">sunwit</span><span aria-hidden="true">sunw<span class="wm-i">ı</span>t</span></span></span>
-                </div>
-              </div>
-            </section>
+        <div class="bar" id="heroBar" aria-label="The Sunwit bar during a call">
+          <div class="bar-top">
+            <svg width="22" height="22" aria-hidden="true"><use href="#sw-small"/></svg>
+            <span class="bar-live"><i></i> Live call</span>
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="bar-time">00:12</span>
+            <span class="chip chip-quiet">Private</span>
+          </div>
+          <div class="bar-lines">
+            <p class="line"><span class="label label-you">You · mic</span>So that covers where the project stands today.</p>
+            <p class="line" id="heroThem"><span class="label label-them">Them · call audio</span>Why did the launch slip by a month?</p>
+          </div>
+          <div class="say" id="heroSay">
+            <p class="label label-say">What to say</p>
+            <p class="say-line" id="heroA">We found a data bug in testing and chose to fix it first.</p>
+          </div>
+          <div class="bar-actions">
+            <span class="key key-sun">Say</span><span class="key">Shorter</span><span class="key">More detail</span><span class="key">Different example</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="stakes-strip" aria-label="Moments Sunwit is for">
-      <ul class="container stakes-list">
-        <li>You knew the answer. Then they asked, and it was gone.</li>
-        <li>The right words came later, on the way home.</li>
-        <li>Your second language makes every call feel like a test.</li>
-      </ul>
+    <!-- Day: the promise -->
+    <section class="day">
+      <div class="noon" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1 class="promise reveal">You know the answer.<br />Sunwit helps you say it.</h1>
+        <p class="lead lead-day reveal">Sunwit is a call companion. It sits in a small bar on your screen during a call. Press Say and it writes one short line from your own notes, in your own words.</p>
+        <div class="act reveal">
+          <a class="btn btn-ink btn-big" href="#waitlist">Save my spot</a>
+          <p class="fine fine-day">Free trial when we open. No card needed.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="how-it-works">
-      <div class="container">
-        <div class="section-head">
-          <h2>How it works</h2>
-          <p class="section-sub">
-            Notetakers tell you what was said. Sunwit helps you say it. Then it writes your notes too.
-          </p>
+    <!-- Day: real lines, live -->
+    <section class="day day-lines" id="lines">
+      <div class="sunset" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="reveal">The line you needed, when you needed it.</h2>
+        <div class="lines reveal">
+          <div class="lines-tabs" role="tablist" aria-label="Pick a moment">
+            <button class="tab is-on" role="tab" aria-selected="true" data-k="meeting"><b>Work meeting</b><span>Decisions and next steps</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-k="interview"><b>Job interview</b><span>Shaped by your CV</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-k="sales"><b>Sales or client call</b><span>Your product sheet and FAQ</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-k="viva"><b>Viva practice</b><span>Practise your defence</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-k="class"><b>Lecture or class</b><span>Slides and hard terms</span></button>
+          </div>
+          <div class="lines-stage" role="tabpanel" aria-live="polite">
+            <div class="bubble bubble-them">
+              <p class="label">They ask</p>
+              <p id="lineQ">“Why did the launch slip by a month?”</p>
+            </div>
+            <div class="bubble bubble-say">
+              <p class="label label-say">What to say</p>
+              <p class="bubble-line" id="lineA">“We found a data bug in testing and chose to fix it first.”</p>
+              <div class="tweaks" aria-label="Change the line">
+                <button class="key is-on" data-v="base">First line</button>
+                <button class="key" data-v="short">Shorter</button>
+                <button class="key" data-v="detail">More detail</button>
+                <button class="key" data-v="example">Different example</button>
+              </div>
+            </div>
+            <p class="fine fine-day">Try the buttons. These are example lines; yours are written from your own notes.</p>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="bento-grid">
-          <!-- Left Card: Two-Sided Local Listening -->
-          <article class="bento-card bento-listen">
-            <div class="bento-listen-night" aria-hidden="true"></div>
-            <div class="bento-top">
-              <h3>
-                Hears
-                <span class="pill-inline">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M4 13v-2M9 17V7M14 15V9M19 13v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-                  </svg>
-                  both sides
-                </span>
-                on your computer
-              </h3>
-              <p>
-                It hears you and them, so your line fits the moment. No bot joins your call, and no audio is kept.
-              </p>
+    <!-- Dusk: the rest of the bar -->
+    <section class="dusk" id="bar">
+      <div class="wrap">
+        <h2 class="reveal">Before the call, during it, and after.</h2>
+        <div class="tiles">
+          <article class="tile tile-wide reveal">
+            <div class="tile-copy">
+              <p class="label label-say">Before the call</p>
+              <h3>Walk in already practised.</h3>
+              <p>Rehearse asks likely questions, then shows what you missed. Practise as many times as you like.</p>
             </div>
-
-            <div class="listen-stage">
-              <div class="listen-status-row">
-                <span class="turn-pill" id="turnPill">
-                  <span class="turn-dot" aria-hidden="true"></span>
-                  <span id="turnLabel">Them · call audio</span>
-                </span>
-                <span class="local-badge">Text made on your computer</span>
-              </div>
-
-              <div class="dual-tracks" aria-hidden="true">
-                <div class="wave-track-row">
-                  <span class="track-label track-them">Them</span>
-                  <div class="wave-strip" id="waveThem"></div>
-                </div>
-                <div class="wave-track-row">
-                  <span class="track-label track-you">You</span>
-                  <div class="wave-strip" id="waveYou"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="veiled-transcript" aria-hidden="true">
-              <div class="veil-row">
-                <span class="veil-tag">Them</span>
-                <span>“What would you do differently next time?”</span>
-              </div>
-              <div class="veil-row">
-                <span class="veil-tag veil-you">You</span>
-                <span>“I would test with real users a week earlier…”</span>
-              </div>
-              <div class="veil-mist"></div>
+            <div class="mock">
+              <p class="label label-them">Rehearse asks</p>
+              <p class="mock-q">“What would you do differently next time?”</p>
+              <p class="label label-say">Here’s what to change</p>
+              <ul class="mock-list">
+                <li>Lead with the result, then give the reason.</li>
+                <li>You skipped the March number. Say it early.</li>
+              </ul>
+              <span class="key key-sun">Try again</span>
             </div>
           </article>
 
-          <!-- Right Card: Crisp Word-Following Cue Card & Screen Lens -->
-          <article class="bento-card bento-assist">
-            <div class="bento-top">
-              <h3>
-                Shows
-                <span class="pill-inline pill-inline-warm">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                  </svg>
-                  a line to say
-                </span>
-                when you ask
-              </h3>
-              <p>
-                It stays quiet until you press Say. Then one short line shows up, even for pushback. Press Screenshot when the question is about a slide or code.
-              </p>
+          <article class="tile reveal">
+            <p class="label label-say">During</p>
+            <h3>Keep up with both sides.</h3>
+            <p>It hears you and them, on your computer. No bot joins your call.</p>
+            <div class="mock mock-tight">
+              <p class="line"><span class="label label-them">Them · call audio</span>Can you send that over today?</p>
+              <p class="line"><span class="label label-you">You · mic</span>Yes, by five.</p>
             </div>
+          </article>
 
-            <div class="assist-stage" id="bentoCueBox">
-              <div class="assist-toolbar">
-                <div class="assist-tabs" role="tablist" aria-label="Say or Screenshot">
-                  <button type="button" class="assist-tab is-active" id="bentoSayBtn" role="tab" aria-selected="true">
-                    <span>Say</span>
-                    <span class="key-combo" aria-label="Control + Return">
-                      <kbd class="keycap"><svg width="12" height="12" aria-hidden="true"><use href="#key-ctrl"></use></svg></kbd>
-                      <kbd class="keycap"><svg width="12" height="12" aria-hidden="true"><use href="#key-return"></use></svg></kbd>
-                    </span>
-                  </button>
-                  <button type="button" class="assist-tab" id="bentoCamBtn" role="tab" aria-selected="false">
-                    <span>Screenshot</span>
-                    <span class="key-combo" aria-label="Control + Shift + Return">
-                      <kbd class="keycap"><svg width="12" height="12" aria-hidden="true"><use href="#key-ctrl"></use></svg></kbd>
-                      <kbd class="keycap"><svg width="12" height="12" aria-hidden="true"><use href="#key-shift"></use></svg></kbd>
-                      <kbd class="keycap"><svg width="12" height="12" aria-hidden="true"><use href="#key-return"></use></svg></kbd>
-                    </span>
-                  </button>
-                </div>
-                <span class="assist-mode-chip" id="bentoModeChip">What to say</span>
-              </div>
+          <article class="tile reveal">
+            <p class="label label-say">During</p>
+            <h3>Get your numbers right.</h3>
+            <p>Say a number that doesn’t match your notes? Sunwit flags it.</p>
+            <div class="mock mock-tight">
+              <p class="label label-warn">Worth clarifying</p>
+              <p class="mock-num">You said <b>15%</b>. Your notes say <b>12%</b>.</p>
+            </div>
+          </article>
 
-              <div class="assist-cue-surface">
-                <div class="assist-screen-badge" id="bentoScreenBadge" hidden>
-                  <span class="screen-dot" aria-hidden="true"></span>
-                  <span>Screenshot of your window: Slide_04.png</span>
-                </div>
+          <article class="tile reveal">
+            <p class="label label-say">During</p>
+            <h3>Make every point you planned.</h3>
+            <p>Sunwit lists the points you planned but haven’t said yet.</p>
+            <div class="mock mock-tight">
+              <p class="label">Still to cover</p>
+              <ul class="ticks">
+                <li class="done"><svg width="14" height="14" aria-hidden="true"><use href="#ic-check"/></svg>New launch date</li>
+                <li class="done"><svg width="14" height="14" aria-hidden="true"><use href="#ic-check"/></svg>What caused the delay</li>
+                <li><i></i>Ask for one more tester</li>
+              </ul>
+            </div>
+          </article>
 
-                <p class="assist-cue-words" id="bentoCueWords" aria-live="polite"></p>
+          <article class="tile reveal">
+            <p class="label label-say">During</p>
+            <h3>Talk through what’s on screen.</h3>
+            <p>Press Screenshot. It reads the slide or the coding question.</p>
+            <div class="mock mock-tight mock-shot">
+              <div class="slide" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="mock-num">“This slide shows sales by month. March is the high point.”</p>
+            </div>
+          </article>
 
-                <div class="assist-cue-foot">
-                  <span>Uses your notes and CV</span>
-                  <span class="compact-hint">
-                    <span>Compact view:</span>
-                    <span class="key-combo" aria-label="Command + Shift + Backslash">
-                      <kbd class="keycap"><svg width="12" height="12" aria-hidden="true"><use href="#key-cmd"></use></svg></kbd>
-                      <kbd class="keycap"><svg width="12" height="12" aria-hidden="true"><use href="#key-shift"></use></svg></kbd>
-                      <kbd class="keycap"><svg width="12" height="12" aria-hidden="true"><use href="#key-backslash"></use></svg></kbd>
-                    </span>
-                  </span>
-                </div>
-              </div>
+          <article class="tile tile-wide reveal">
+            <div class="tile-copy">
+              <p class="label label-say">After the call</p>
+              <h3>Leave every call with next steps.</h3>
+              <p>Your call is saved on your computer. Press Write notes for notes, to-dos and a follow-up email to copy.</p>
+            </div>
+            <div class="mock">
+              <p class="label label-say">Summary so far</p>
+              <p class="mock-q">Launch moves to March 4. They want a second call on Thursday.</p>
+              <p class="label">To do</p>
+              <ul class="ticks">
+                <li><i></i>Send the March numbers</li>
+                <li><i></i>Book Thursday’s call</li>
+              </ul>
+              <span class="key">Write notes</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="modes">
-      <div class="container modes-wide">
-        <div class="section-head">
-          <h2>One mode for each kind of call</h2>
-          <p class="section-sub">
-            Pick the closest one. Add your notes or CV, and the lines sound like you.
-          </p>
-        </div>
-
-        <div class="modes-stage">
-          <div class="mode-rail" role="tablist" aria-label="Built-in modes">
-            <button type="button" class="mode-pill is-active" role="tab" aria-selected="true" data-mode="job">
-              <span class="mp-title">Job interview</span>
-              <span class="mp-sub">Answers shaped by your CV</span>
-            </button>
-            <button type="button" class="mode-pill" role="tab" aria-selected="false" data-mode="viva">
-              <span class="mp-title">Viva practice</span>
-              <span class="mp-sub">Practise your defence</span>
-            </button>
-            <button type="button" class="mode-pill" role="tab" aria-selected="false" data-mode="lecture">
-              <span class="mp-title">Lecture or class</span>
-              <span class="mp-sub">Slides and hard terms</span>
-            </button>
-            <button type="button" class="mode-pill" role="tab" aria-selected="false" data-mode="general">
-              <span class="mp-title">General meeting</span>
-              <span class="mp-sub">Decisions and next steps</span>
-            </button>
-            <button type="button" class="mode-pill" role="tab" aria-selected="false" data-mode="sales">
-              <span class="mp-title">Sales or client call</span>
-              <span class="mp-sub">Your product sheet and FAQ</span>
-            </button>
+    <!-- Night: privacy, questions, waitlist -->
+    <section class="night" id="privacy">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="reveal">What leaves your computer, and when</h2>
+        <div class="halves reveal">
+          <div>
+            <h3>Only when you press Say.</h3>
+            <p>Speech turns into text on your computer, and no audio is kept. That text goes to the AI only when you ask for a line, and our server doesn’t store it.</p>
           </div>
-
-          <div class="mode-live-card card" id="modeDetail" aria-live="polite">
-            <div class="mode-detail-head">
-              <div>
-                <h3 id="modeTitle">Job interview</h3>
-                <span class="mode-tone-chip" id="modeTone">Short and easy to say out loud</span>
-              </div>
-              <span class="tag" id="modeBadge">Uses your CV and About me</span>
-            </div>
-
-            <div class="mode-sim-box" id="modeSimBox">
-              <div class="msb-row">
-                <span class="msb-speaker is-them">Them</span>
-                <p id="modeSimQuestion">“Tell me about a time a project went wrong. What did you change?”</p>
-              </div>
-              <div class="msb-cue">
-                <span class="msb-cue-label">What to say</span>
-                <p id="modeSimCue">“Our demo kept timing out. I found the slow database calls, cached them, and wrote a checklist so it never slipped again.”</p>
-              </div>
-            </div>
-
-            <p class="mode-desc-copy" id="modeDesc">
-              Lines built from your background, your projects and the role, so they sound like you.
-            </p>
+          <div>
+            <h3>Share your screen with a clean view.</h3>
+            <p>With Private mode on, the bar stays off your shared screen in most call apps. Not all of them. Test it first, or share one window.</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="features">
-      <div class="container features-wide">
-        <div class="section-head">
-          <h2>What you can do with it</h2>
-          <p class="section-sub">It all lives in one small bar. Pick one to try it.</p>
+        <h2 id="faq" class="faq-title reveal">Questions</h2>
+        <div class="qa-grid reveal">
+          <div class="qa"><h3>Does it join my call?</h3><p>No. There’s no bot. Sunwit runs on your computer and listens through your mic and your computer’s sound. It works with Zoom, Google Meet, Teams and anything else you can hear on your computer.</p></div>
+          <div class="qa"><h3>Is my audio saved?</h3><p>No. Audio turns into text on your computer and is never kept. Text goes to the AI only when you ask, and our server doesn’t store it.</p></div>
+          <div class="qa"><h3>Can the other person see it?</h3><p>Not in most call apps with Private mode on. Test yours first, or share one window instead of your whole screen.</p></div>
+          <div class="qa"><h3>Is it fair to use in interviews and exams?</h3><p>Use it where outside help is allowed. Sunwit helps you find your words. You still need to know your stuff. If an interview or exam says no outside help, follow that rule. For a viva, use it to practise before the day.</p></div>
+          <div class="qa"><h3>What do I need?</h3><p>A Mac with an Apple chip (M1 or newer) or a Windows 10 or 11 PC. One code works on 2 computers. Headphones help, so your mic doesn’t pick up the other person.</p></div>
+          <div class="qa"><h3>How much does it cost?</h3><p>It’s a paid plan with a free trial, no card needed. Prices come when we open.</p></div>
         </div>
 
-        <div class="feat-show" id="featBento" role="tablist" aria-label="What Sunwit can do">
-          <button type="button" class="fs-item is-active" role="tab" id="fsTab0" aria-selected="true" aria-controls="fsPanel0">
-            <span class="fs-title">Answer the hard ones, even pushback</span>
-            <span class="fs-text">Press Say. Get a short line you can say back, even when it wasn't a question.</span>
-          </button>
-          <div class="fs-panel feat-card is-active" role="tabpanel" id="fsPanel0" aria-labelledby="fsTab0">
-            <div class="feat-visual feat-say-vis">
-              <button type="button" class="feat-say-trigger" id="featSayTrigger">
-                <span class="feat-say-ripple" id="featSayRipple" aria-hidden="true"></span>
-                <span>Say</span>
-                <span class="key-combo" aria-hidden="true">
-                  <kbd class="keycap"><svg width="12" height="12"><use href="#key-ctrl"></use></svg></kbd>
-                  <kbd class="keycap"><svg width="12" height="12"><use href="#key-return"></use></svg></kbd>
-                </span>
-              </button>
-              <p class="feat-say-output" id="featSayOutput" aria-live="polite">
-                “Fair point. The first plan was cheaper, but it broke at 500 users. This one held up.”
-              </p>
+        <div class="closing reveal" id="waitlist">
+          <svg class="closing-mark" width="168" height="168" aria-hidden="true"><use href="#sw-logo"/></svg>
+          <h2>Be ready for the next hard question.</h2>
+          <form class="wl-form" id="waitlistForm" novalidate>
+            <div class="wl-field">
+              <label for="wlEmail">Email</label>
+              <input id="wlEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required aria-describedby="wlStatus wlFix" />
+              <p class="wl-fix" id="wlFix" hidden></p>
             </div>
-          </div>
-          <button type="button" class="fs-item" role="tab" id="fsTab1" aria-selected="false" aria-controls="fsPanel1">
-            <span class="fs-title">Talk through what's on screen</span>
-            <span class="fs-text">Press Screenshot. It reads the slide or the coding question.</span>
-          </button>
-          <div class="fs-panel feat-card" role="tabpanel" id="fsPanel1" aria-labelledby="fsTab1">
-            <div class="feat-visual feat-cam-vis" id="featCamStage">
-              <div class="feat-cam-flash" id="featCamFlash" aria-hidden="true"></div>
-              <div class="feat-cam-laser" id="featCamLaser" aria-hidden="true"></div>
-              <div class="feat-cam-frame">
-                <div class="fcf-slide">
-                  <span class="fcf-badge">Slide_04.png</span>
-                  <div class="fcf-diagram">
-                    <span>Screen</span><i>→</i><span>Your question</span><i>→</i><span>What to say</span>
-                  </div>
-                </div>
-                <button type="button" class="feat-cam-btn" id="featCamBtn">
-                  <span>Screenshot</span>
-                  <span class="key-combo" aria-hidden="true">
-                    <kbd class="keycap"><svg width="12" height="12"><use href="#key-ctrl"></use></svg></kbd>
-                    <kbd class="keycap"><svg width="12" height="12"><use href="#key-shift"></use></svg></kbd>
-                    <kbd class="keycap"><svg width="12" height="12"><use href="#key-return"></use></svg></kbd>
-                  </span>
-                </button>
+            <fieldset class="wl-field">
+              <legend>What will you use it for? <span class="wl-opt">(optional)</span></legend>
+              <div class="chips">
+                <label class="chipbox"><input type="radio" name="use" value="interviews" /><span>Job interviews</span></label>
+                <label class="chipbox"><input type="radio" name="use" value="meetings" /><span>Work meetings</span></label>
+                <label class="chipbox"><input type="radio" name="use" value="classes" /><span>Class or lectures</span></label>
+                <label class="chipbox"><input type="radio" name="use" value="viva" /><span>Viva practice</span></label>
+                <label class="chipbox"><input type="radio" name="use" value="sales" /><span>Sales or client calls</span></label>
+                <label class="chipbox"><input type="radio" name="use" value="other" /><span>Something else</span></label>
               </div>
-              <p class="feat-cam-note" id="featCamNote" aria-live="polite">Press Screenshot to read the slide</p>
+            </fieldset>
+            <fieldset class="wl-field">
+              <legend>Your computer</legend>
+              <div class="chips">
+                <label class="chipbox"><input type="radio" name="platform" value="mac" checked /><span><svg width="14" height="14" aria-hidden="true"><use href="#os-apple"/></svg>Mac with an Apple chip</span></label>
+                <label class="chipbox"><input type="radio" name="platform" value="win" /><span><svg width="13" height="13" aria-hidden="true"><use href="#os-windows"/></svg>Windows 10 or 11</span></label>
+              </div>
+              <p class="wl-help">Sunwit doesn’t run on Intel Macs.</p>
+            </fieldset>
+            <div class="wl-hp" aria-hidden="true">
+              <label for="wlWebsite">Leave this empty</label>
+              <input id="wlWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
-          </div>
-          <button type="button" class="fs-item" role="tab" id="fsTab2" aria-selected="false" aria-controls="fsPanel2">
-            <span class="fs-title">Keep up with both sides of the talk</span>
-            <span class="fs-text">It hears you and them, on your computer. No bot joins your call.</span>
-          </button>
-          <div class="fs-panel feat-card" role="tabpanel" id="fsPanel2" aria-labelledby="fsTab2">
-            <div class="feat-visual feat-dual-vis">
-              <div class="fv-row">
-                <span class="fv-tag fv-tag-you"><span class="fv-dot"></span>You</span>
-                <div class="fv-bars" id="featWaveYou" aria-hidden="true"></div>
-                <span class="fv-text">“Sure. I led the redesign…”</span>
-              </div>
-              <div class="fv-row">
-                <span class="fv-tag fv-tag-them"><span class="fv-dot"></span>Them</span>
-                <div class="fv-bars is-them" id="featWaveThem" aria-hidden="true"></div>
-                <span class="fv-text">“What was your role?”</span>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="fs-item" role="tab" id="fsTab3" aria-selected="false" aria-controls="fsPanel3">
-            <span class="fs-title">Steer your line with a few keys</span>
-            <span class="fs-text">Type /recap, /next or /clarify and get the line you need.</span>
-          </button>
-          <div class="fs-panel feat-card" role="tabpanel" id="fsPanel3" aria-labelledby="fsTab3">
-            <div class="feat-visual feat-ask-vis">
-              <div class="feat-ask-pills" role="group" aria-label="Try a typing tool">
-                <button type="button" class="feat-ask-pill is-active" data-ask="recap" aria-pressed="true">/recap</button>
-                <button type="button" class="feat-ask-pill" data-ask="next" aria-pressed="false">/next</button>
-                <button type="button" class="feat-ask-pill" data-ask="clarify" aria-pressed="false">/clarify</button>
-              </div>
-              <div class="feat-ask-box" aria-live="polite">
-                <strong>/recap:</strong> “So far we&rsquo;ve covered my role in the redesign and how it cut sign-up steps.”
-              </div>
-            </div>
-          </div>
-          <button type="button" class="fs-item" role="tab" id="fsTab4" aria-selected="false" aria-controls="fsPanel4">
-            <span class="fs-title">Get your numbers right</span>
-            <span class="fs-text">Say a number that doesn't match your notes? Sunwit flags it.</span>
-          </button>
-          <div class="fs-panel feat-card" role="tabpanel" id="fsPanel4" aria-labelledby="fsTab4">
-            <div class="feat-visual feat-num-vis">
-              <p class="fnum-said">You said <strong>40%</strong></p>
-              <div class="fnum-flag">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Check this number. Your notes say 45%.</span>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="fs-item" role="tab" id="fsTab5" aria-selected="false" aria-controls="fsPanel5">
-            <span class="fs-title">Make every point you planned</span>
-            <span class="fs-text">Sunwit lists the points you planned but haven&rsquo;t said yet.</span>
-          </button>
-          <div class="fs-panel feat-card" role="tabpanel" id="fsPanel5" aria-labelledby="fsTab5">
-            <div class="feat-visual feat-cover-vis">
-              <span class="fcov-label">Still to cover</span>
-              <div class="fcov-chips">
-                <button type="button" class="fcov-chip is-said" aria-pressed="true">The March number</button>
-                <button type="button" class="fcov-chip" aria-pressed="false">Why it moved</button>
-                <button type="button" class="fcov-chip" aria-pressed="false">What you'd do next</button>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="fs-item" role="tab" id="fsTab6" aria-selected="false" aria-controls="fsPanel6">
-            <span class="fs-title">Share your screen with a clean view</span>
-            <span class="fs-text">Kept out of your screen share in most call apps. Not all of them. Test it first, or share one window.</span>
-          </button>
-          <div class="fs-panel feat-card" role="tabpanel" id="fsPanel6" aria-labelledby="fsTab6">
-            <div class="feat-visual feat-priv-vis">
-              <div class="fpv-window is-private" id="featPrivWindow">
-                <div class="fpv-head">
-                  <span>Sunwit</span>
-                  <button type="button" class="fpv-toggle" id="featPrivToggle" aria-pressed="true">
-                    <span class="fpv-dot"></span>
-                    <span id="featPrivLabel">Private on</span>
-                  </button>
-                </div>
-                <div class="fpv-body" id="featPrivStatus">
-                  Kept out of your screen share in most call apps
-                </div>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="fs-item" role="tab" id="fsTab7" aria-selected="false" aria-controls="fsPanel7">
-            <span class="fs-title">Leave every call with next steps</span>
-            <span class="fs-text">Your call is saved on your computer. Press Write notes for notes, to-dos and a follow-up email to copy.</span>
-          </button>
-          <div class="fs-panel feat-card" role="tabpanel" id="fsPanel7" aria-labelledby="fsTab7">
-            <div class="feat-visual feat-ask-vis">
-              <div class="feat-ask-pills" role="group" aria-label="What you get after a call">
-                <button type="button" class="feat-ask-pill is-active" data-ask="notes" aria-pressed="true">Notes</button>
-                <button type="button" class="feat-ask-pill" data-ask="todos" aria-pressed="false">To-dos</button>
-                <button type="button" class="feat-ask-pill" data-ask="email" aria-pressed="false">Follow-up email</button>
-              </div>
-              <div class="feat-ask-box" aria-live="polite">
-                <strong>Notes:</strong> They liked the redesign. Next round is a design task, due Friday.
-              </div>
-            </div>
-          </div>
-          <button type="button" class="fs-item" role="tab" id="fsTab8" aria-selected="false" aria-controls="fsPanel8">
-            <span class="fs-title">Walk in already practised</span>
-            <span class="fs-text">Rehearse asks likely questions, then shows what you missed. Practise as many times as you like.</span>
-          </button>
-          <div class="fs-panel feat-card" role="tabpanel" id="fsPanel8" aria-labelledby="fsTab8">
-            <div class="feat-visual feat-reh-vis" id="featRehearse">
-              <p class="freh-q">“Tell me about yourself.”</p>
-              <p class="freh-fb" id="featRehFeedback" aria-live="polite">You covered your project and your role. Add what changed because of you.</p>
-              <button type="button" class="freh-btn" id="featRehBtn">Try again</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="privacy">
-      <div class="container privacy-wide">
-        <div class="section-head">
-          <h2>What leaves your computer, and when</h2>
-          <p class="section-sub">
-            No audio is kept. Text goes to the AI only when you press Say, and our server doesn't store it.
-          </p>
+            <button class="btn btn-sun btn-big btn-block" type="submit" id="wlSubmit">Save my spot</button>
+            <p class="wl-status" id="wlStatus" role="status" aria-live="polite"></p>
+            <p class="fine">One email, when your spot is ready. Free trial, no card. We never share your email. Already have a code? <a href="https://adeebkm.github.io/sunday-meeting-download/">Download Sunwit</a>.</p>
+          </form>
         </div>
 
-        <div class="priv3-grid">
-          <!-- Card 1: Interactive 3D Keycaps -->
-          <article class="priv3-item">
-            <div class="priv3-stage privacy-key-art" id="privacyKeyArt" aria-label="Two keys. Click one to see when text is sent.">
-              <span class="key-art-glow" id="keyArtGlow" aria-hidden="true"></span>
-              <button type="button" class="key3d key3d-cmd" id="key3dCmd" aria-label="Press Command key">
-                <span class="key3d-face">
-                  <svg width="28" height="28" aria-hidden="true"><use href="#key-cmd"></use></svg>
-                </span>
-              </button>
-              <button type="button" class="key3d key3d-ret" id="key3dRet" aria-label="Press Return key">
-                <span class="key3d-face">
-                  <svg width="28" height="28" aria-hidden="true"><use href="#key-return"></use></svg>
-                </span>
-              </button>
-              <div class="key-art-hud">
-                <span class="key-art-status-dot" aria-hidden="true"></span>
-                <span class="key-art-caption" id="keyArtStatus">Click a key. Nothing sent yet.</span>
-              </div>
-            </div>
-            <p class="priv3-copy">
-              <strong>Only when you press Say.</strong> Speech turns into text on your computer. That text goes to the AI only when you ask for a line.
-            </p>
-          </article>
-
-          <!-- Card 2: Interactive Screen-Share Split Slider -->
-          <article class="priv3-item">
-            <div class="priv3-stage split-stage" id="shareSplitStage" style="--split: 52%;" aria-label="Slider: your screen next to your shared screen">
-              <!-- Base layer: the shared screen -->
-              <div class="split-layer split-hidden">
-                <span class="split-tag split-tag-right">Your shared screen</span>
-                <div class="mock-desktop">
-                  <div class="mock-win-top">
-                    <span></span><span></span><span></span>
-                    <small>pitch-notes.md</small>
-                  </div>
-                  <div class="mock-code-lines">
-                    <span class="mc mc-1"></span>
-                    <span class="mc mc-2"></span>
-                    <span class="mc mc-3"></span>
-                    <span class="mc mc-4"></span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Top layer: your screen -->
-              <div class="split-layer split-visible">
-                <span class="split-tag split-tag-left">Your screen</span>
-                <div class="mock-desktop is-shared">
-                  <div class="mock-win-top">
-                    <span></span><span></span><span></span>
-                    <small>pitch-notes.md</small>
-                  </div>
-                  <div class="mock-code-lines">
-                    <span class="mc mc-1"></span>
-                    <span class="mc mc-2"></span>
-                    <span class="mc mc-3"></span>
-                    <span class="mc mc-4"></span>
-                  </div>
-                  <div class="mock-sunday-float">
-                    <div class="msf-head">
-                      <span class="msf-dot"></span>
-                      <span>Sunwit, Private mode</span>
-                    </div>
-                    <p>“Lead with the March number, then say why it moved.”</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Draggable Divider Handle -->
-              <div class="split-divider" id="shareSplitDivider">
-                <button type="button" class="split-handle" id="shareSplitHandle" aria-label="Drag to compare your screen and your shared screen">
-                  <span>‹ ›</span>
-                </button>
-              </div>
-            </div>
-            <p class="priv3-copy">
-              <strong>Out of your screen share.</strong> With Private mode on, the bar stays off your shared screen in most call apps. Not all of them. Test it first, or share one window.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section why-band" id="why">
-      <div class="container why-wrap">
-        <figure class="why-quote">
-          <svg class="why-mark" width="56" height="56" viewBox="46 75 434 434" aria-hidden="true"><path fill="#FFA62B" d="M258 262 C258 336 212 390 130 418 C164 386 176 364 170 354 Z"/><circle fill="#FFA62B" cx="162" cy="262" r="96"/><path class="mark-ember" fill="#C2410C" d="M460 262 C460 336 414 390 332 418 C366 386 378 364 372 354 Z"/><circle class="mark-ember" fill="#C2410C" cx="364" cy="262" r="96"/></svg>
-          <blockquote>People should be judged on what they know, not on how fast they can say it.</blockquote>
-          <figcaption>Why we built Sunwit</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container faq-wrap">
-        <div class="section-head">
-          <h2>Questions people ask</h2>
-                  </div>
-        <div class="qa-grid">
-          <div class="qa">
-            <h3>Does it join my call?</h3>
-            <p>No. There's no bot. Sunwit runs on your computer and listens through your mic and your computer's sound. It works with Zoom, Google Meet, Teams and anything else you can hear on your computer.</p>
-          </div>
-          <div class="qa">
-            <h3>Is my audio saved?</h3>
-            <p>No. Audio turns into text on your computer and is never kept. Text goes to the AI only when you ask, and our server doesn't store it.</p>
-          </div>
-          <div class="qa">
-            <h3>Can the other person see it?</h3>
-            <p>Not in most call apps with Private mode on. Test yours first, or share one window instead of your whole screen.</p>
-          </div>
-          <div class="qa">
-            <h3>Is it fair to use in interviews and exams?</h3>
-            <p>Use it where outside help is allowed. Sunwit helps you find your words. You still need to know your stuff. If an interview or exam says no outside help, follow that rule. For a viva, use it to practise before the day.</p>
-          </div>
-          <div class="qa">
-            <h3>What do I need?</h3>
-            <p>A Mac with an Apple chip (M1 or newer) or a Windows 10 or 11 PC. One code works on 2 computers. Headphones help, so your mic doesn't pick up the other person.</p>
-          </div>
-          <div class="qa">
-            <h3>How much does it cost?</h3>
-            <p>It's a paid plan with a free trial, no card needed. Prices come when we open.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="waitlist">
-      <div class="container start-wide">
-        <div class="start-card">
-          <div class="start-head">
-            <div class="start-badges">
-              <span class="tag">Opening soon</span>
-              <span class="tag tag-vibrant">Free trial, no card</span>
-              <span class="start-meta-chip">Mac and Windows</span>
-            </div>
-            <h2>Be one of the first <span class="warm">to try Sunwit.</span></h2>
-            <p class="start-sub">
-              Join the waitlist and we'll email you once, when your spot is ready.
-            </p>
-          </div>
-
-          <div class="start-body">
-            <form class="start-actions wl-form" id="waitlistForm" novalidate>
-              <div class="wl-field">
-                <label for="wlEmail">Email</label>
-                <input id="wlEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="wlStatus wlFix" />
-                <p class="wl-fix" id="wlFix" hidden></p>
-              </div>
-              <fieldset class="wl-field wl-chips">
-                <legend>What will you use it for? <span class="wl-opt">(optional)</span></legend>
-                <label class="wl-chip"><input type="radio" name="use" value="interviews" /> Job interviews</label>
-                <label class="wl-chip"><input type="radio" name="use" value="classes" /> Class or lectures</label>
-                <label class="wl-chip"><input type="radio" name="use" value="viva" /> Viva practice</label>
-                <label class="wl-chip"><input type="radio" name="use" value="sales" /> Sales or client calls</label>
-                <label class="wl-chip"><input type="radio" name="use" value="meetings" /> Work meetings</label>
-                <label class="wl-chip"><input type="radio" name="use" value="other" /> Something else</label>
-              </fieldset>
-              <fieldset class="wl-field wl-plat">
-                <legend>Your computer</legend>
-                <label class="wl-radio"><input type="radio" name="platform" value="mac" checked /><svg class="os-glyph" width="14" height="14" aria-hidden="true"><use href="#os-apple"></use></svg> <span>Mac with an Apple chip <small>M1 or newer</small></span></label>
-                <label class="wl-radio"><input type="radio" name="platform" value="win" /><svg class="os-glyph" width="13" height="13" aria-hidden="true"><use href="#os-windows"></use></svg> <span>Windows PC <small>Windows 10 or 11</small></span></label>
-                <p class="wl-help">Sunwit doesn't run on Intel Macs.</p>
-              </fieldset>
-              <div class="wl-hp" aria-hidden="true">
-                <label for="wlWebsite">Leave this empty</label>
-                <input id="wlWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
-              </div>
-              <button class="btn btn-primary btn-block" type="submit" id="wlSubmit">Save my spot</button>
-              <p class="wl-status" id="wlStatus" role="status" aria-live="polite"></p>
-              <p class="start-hint">Free trial when we open. No card needed. We never share your email. Already have a code? <a href="https://adeebkm.github.io/sunday-meeting-download/">Download Sunwit</a>.</p>
-            </form>
-          </div>
-        </div>
+        <footer class="foot">
+          <a class="brand" href="#top" aria-label="Sunwit home">
+            <svg width="48" height="48" aria-hidden="true"><use href="#sw-logo"/></svg>
+            <span>sunwit</span>
+          </a>
+          <p class="fine">Please tell people when you turn a call into text. The rules differ by place.</p>
+          <a class="fine" href="https://adeebkm.github.io/sunday-meeting-download/">I have a code</a>
+        </footer>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-shell">
-      <div class="footer-top">
-        <div class="footer-brand-col">
-          <a class="footer-brand" href="#top">
-            <img src="logo.svg" alt="" width="40" height="40" />
-            <span class="footer-wordmark"><span class="wm"><span class="sr-only">sunwit</span><span aria-hidden="true">sunw<span class="wm-i">ı</span>t</span></span></span>
-          </a>
-          <p class="footer-tagline">
-            Know what to say, the moment they ask. Made for people who know their stuff.
-          </p>
-          <span class="footer-platform-pill">
-            <svg class="os-glyph" width="12" height="12" aria-hidden="true"><use href="#os-apple"></use></svg>
-            Mac with an Apple chip &amp;
-            <svg class="os-glyph" width="11" height="11" aria-hidden="true"><use href="#os-windows"></use></svg>
-            Windows
-          </span>
-        </div>
-
-        <div class="footer-columns">
-          <div class="footer-col">
-            <h3 class="footer-col-title">Product</h3>
-            <a href="#how-it-works">How it works</a>
-            <a href="#modes">Modes</a>
-            <a href="#features">Features</a>
-            <a href="#privacy">Privacy</a>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Get Sunwit</h3>
-            <a href="#waitlist">Join the waitlist</a>
-            <a href="https://adeebkm.github.io/sunday-meeting-download/">I have a code</a>
-            <a href="#faq">FAQ</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-note">
-          Please tell people when you turn a call into text. The rules differ by place.
-        </p>
-        <a class="footer-top-btn" href="#top">
-          <span>Back to top</span>
-          <span aria-hidden="true">↑</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="footer-watermark" aria-hidden="true">sunwit</div>
-  </footer>
-
-  <script src="script.js?v=20261227a"></script>
+  <script src="script.js?v=20270101a" defer></script>
 </body>
 </html>
